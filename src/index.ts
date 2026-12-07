@@ -10,6 +10,7 @@ import { logoutCommand } from './commands/logout.js';
 import { whoamiCommand } from './commands/whoami.js';
 import { uploadCommand } from './commands/upload.js';
 import { checkCommand } from './commands/check.js';
+import { completionCommand } from './commands/completion.js';
 import { checkForUpdates } from './lib/version-check.js';
 import { setVerbose } from './lib/logger.js';
 
@@ -41,12 +42,17 @@ program.addCommand(logoutCommand);
 program.addCommand(whoamiCommand);
 program.addCommand(uploadCommand);
 program.addCommand(checkCommand);
+program.addCommand(completionCommand);
 
 // バージョンチェックを実行（非同期、エラーは無視）
 // キャッシュがある場合は即座に通知、ない場合はバックグラウンドで取得
-checkForUpdates(packageJson.version).catch(() => {
-  // エラーは無視
-});
+// Shells eval the output of `completion`, so the update notice must not be mixed into it
+const subcommandName = process.argv.slice(2).find((arg) => !arg.startsWith('-'));
+if (subcommandName !== completionCommand.name()) {
+  checkForUpdates(packageJson.version).catch(() => {
+    // エラーは無視
+  });
+}
 
 // コマンドライン引数をパース
 program.parse();

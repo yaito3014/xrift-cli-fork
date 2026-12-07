@@ -204,6 +204,24 @@ xrift -h
 xrift upload --help
 ```
 
+#### シェル補完
+
+`xrift completion <shell>` でサブコマンドとオプションの補完スクリプトを出力します。対応シェルは `bash`、`zsh`、`powershell` です。
+シェルの設定ファイルに次の行を追加すると、起動のたびに最新の CLI から補完が読み込まれます。
+
+```bash
+# ~/.bashrc
+eval "$(xrift completion bash)"
+
+# ~/.zshrc（compinit より後に記述）
+eval "$(xrift completion zsh)"
+```
+
+```powershell
+# $PROFILE
+xrift completion powershell | Out-String | Invoke-Expression
+```
+
 ## 設定ファイル
 
 ### `xrift.json`（プロジェクト設定）
